@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReZero — Просмотр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">📖 Читаю Книгу Пророчеств...</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="header-group left-group">
+                <img src="left1.png" class="header-char" alt="Character" loading="lazy" onerror="this.src='https://via.placeholder.com/150?text=Character'">
+                <a href="index.html" class="logo magic-logo" id="logoWatch">ReZero</a>
+            </div>
+            <div class="header-group right-group">
+                <button id="backButton" class="btn-home" aria-label="На главную">← На главную</button>
+                <button class="btn-achievements" onclick="openAchievementsModal()" aria-label="Достижения">🏆 Ачивки</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container watch-container">
+        <div class="anime-info">
+            <h1 id="animeTitle">Загрузка...</h1>
+            <div id="animeMeta" class="meta"></div>
+        </div>
+
+        <div class="description-wrapper">
+            <div id="animeDescription" class="description"></div>
+            <img id="sideGif" class="side-gif" src="left1.png" alt="Anime Character" onerror="this.src='https://media.tenor.com/ot_gFk4DnpAAAAAd/rem-dance.gif'">
+        </div>
+
+        <div class="video-section">
+            <div id="playerContainer" class="player-container"></div>
+            <div id="videoControls" class="video-controls" style="display: none;">
+                <button id="playPauseBtn" class="ctrl-btn" aria-label="Play/Pause">▶ Play</button>
+                <!-- НОВАЯ КНОПКА СКАЧИВАНИЯ В ПЛЕЕРЕ -->
+                <button id="downloadCurrentBtn" class="ctrl-btn" aria-label="Скачать текущую серию">⬇ Скачать</button>
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.01" value="1" aria-label="Громкость">
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Список серий</h2>
+        <div id="episodesGrid" class="episodes-grid"></div>
+    </main>
+
+    <footer class="footer">
+        <div id="secretMessage"></div>
+        ReZero © 2026 — Благословение Ведьмы
+    </footer>
+
+    <div id="achievementToast" class="achievement-toast hidden">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-content">
+            <div class="toast-title">Достижение разблокировано!</div>
+            <div class="toast-name" id="toastAchievementName">Название ачивки</div>
+        </div>
+    </div>
+
+    <div id="achievementsModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAchievementsModal()" aria-label="Закрыть">✕</button>
+            <h2 class="section-title" style="margin-top: 0;">Книга Мудрости (Достижения)</h2>
+            <div id="achievementsGrid" class="achievements-grid"></div>
+        </div>
+    </div>
+
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

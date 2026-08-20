@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReZero - главная</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://media.tenor.com">
+    <link rel="preconnect" href="https://media1.tenor.com">
+</head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">📖 Читаю Книгу Пророчеств...</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="header-group left-group">
+                <img src="left.png" class="header-char" alt="Subaru" loading="lazy" onerror="this.src='https://via.placeholder.com/150?text=Subaru'">
+                <a href="index.html" class="logo magic-logo" id="logoMain">ReZero</a>
+            </div>
+
+            <div class="header-group right-group">
+                <img src="right.png" class="header-char" alt="Rem" loading="lazy" onerror="this.src='https://via.placeholder.com/150?text=Rem'">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск сезона..." aria-label="Поиск аниме">
+                <button class="btn-achievements" onclick="openAchievementsModal()" aria-label="Достижения">🏆 Ачивки</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="music-and-activity">
+            <div class="music-player-wrapper">
+                <div class="music-player-text">
+                    🎵 Вам наскучило каждый раз слушать опенинг в аниме? и вы его часто пропускаете ?<br>
+                    Не беда! Вы можете послушать любой опенинг в нашем плеере!
+                </div>
+                <div class="music-player">
+                    <div class="player-controls">
+                        <button id="playPauseMusicBtn" class="player-btn" aria-label="Play/Pause">▶</button>
+                        <select id="openingSelect" class="opening-select" aria-label="Выбор опенинга">
+                            <option value="">🎵 Выбери опенинг...</option>
+                            <option value="opening1.mp3">Opening 1 — Re:Zero</option>
+                            <option value="opening2.mp3">Opening 2 — Re:Zero</option>
+                            <option value="opening3.mp3">Opening 3 — Re:Zero</option>
+                            <option value="opening4.mp3">Opening 4 — Re:Zero</option>
+                            <option value="opening5.mp3">Opening 5 — Re:Zero</option>
+                            <option value="opening6.mp3">Opening 6 — Re:Zero</option>
+                        </select>
+                        <div class="volume-wrap">
+                            <span>🔊</span>
+                            <input type="range" id="musicVolume" class="music-volume-slider" min="0" max="1" step="0.01" value="0.5" aria-label="Громкость">
+                        </div>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <span id="currentTimeMusic">0:00</span>
+                        <input type="range" id="musicProgress" class="music-progress-slider" min="0" max="100" value="0" aria-label="Прогресс">
+                        <span id="totalTimeMusic">0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weekly-activity">
+                <h3 class="activity-title">📅 Активность на этой неделе</h3>
+                <div id="weeklyActivityContent" class="activity-content">
+                    <div class="activity-item">🎬 Загрузка...</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">📋 Ваш профиль (он не редактируется)</h2>
+        <div id="fanBarContainer" class="fan-bar"></div>
+
+        <h2 class="section-title">📺 Все сезоны</h2>
+        <div id="animeGrid" class="anime-grid">Загрузка...</div>
+    </main>
+
+    <footer class="footer">
+        <div id="secretMessage"></div>
+        <div id="footerHint" style="cursor: pointer; opacity: 0.7; transition: 0.3s;">ReZero © 2026 — Благословение Ведьмы</div>
+    </footer>
+
+    <div id="achievementToast" class="achievement-toast hidden">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-content">
+            <div class="toast-title">Достижение разблокировано!</div>
+            <div class="toast-name" id="toastAchievementName">Название ачивки</div>
+        </div>
+    </div>
+
+    <div id="achievementsModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAchievementsModal()" aria-label="Закрыть">✕</button>
+            <h2 class="section-title" style="margin-top: 0;">Книга Мудрости (Достижения)</h2>
+            <div id="achievementsGrid" class="achievements-grid"></div>
+        </div>
+    </div>
+
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
